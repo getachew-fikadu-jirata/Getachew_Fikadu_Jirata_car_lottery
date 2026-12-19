@@ -1,648 +1,226 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="Car Konkolata — browse car listings and submit an inquiry.">
 <title>Car Konkolata | Getachew Fikadu Jirata</title>
-
 <style>
-:root{
---dark:#101827;
---gold:#d9a83e;
---bg:#f4f6fa;
---white:#fff;
---muted:#687386;
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:#172033;
-}
-header{
-background:var(--dark);
-color:white;
-padding:17px 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-flex-wrap:wrap;
-}
-.brand{font-size:19px;font-weight:800}
-.brand span{color:var(--gold)}
-select,button,input{font:inherit}
-select{
-padding:11px;
-border-radius:9px;
-border:1px solid #ddd;
-}
-.hero{
-background:linear-gradient(120deg,#101827,#253750);
-color:white;
-padding:45px 6%;
-text-align:center;
-}
-.hero h1{font-size:clamp(27px,6vw,43px)}
-.hero p{color:#d4dce8;line-height:1.8}
-.gold{color:var(--gold)}
-.container{max-width:1100px;margin:auto;padding:25px 16px}
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-}
-.stat{
-background:white;
-border-radius:13px;
-padding:16px 6px;
-text-align:center;
-box-shadow:0 3px 15px #1522380d;
-}
-.stat strong{
-font-size:22px;
-color:#b88724;
-display:block;
-}
-.stat small{color:var(--muted)}
-.countdown{
-display:flex;
-justify-content:center;
-gap:9px;
-margin:22px 0;
-flex-wrap:wrap;
-}
-.time{
-background:#ffffff18;
-padding:12px;
-border-radius:10px;
-min-width:65px;
-}
-.time strong{display:block;font-size:23px}
-.time small{font-size:11px;color:#d9dce4}
-.cars{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:18px;
-}
-.car{
-background:white;
-border-radius:16px;
-overflow:hidden;
-box-shadow:0 5px 20px #15223812;
-}
-.car img{
-width:100%;
-height:190px;
-object-fit:cover;
-background:#ddd;
-}
-.carbody{padding:17px}
-.carbody h3{margin:0 0 8px}
-.details{
-color:var(--muted);
-font-size:14px;
-line-height:1.8;
-}
-.price{
-font-size:22px;
-font-weight:800;
-color:#ad7919;
-margin:12px 0;
-}
-.btn{
-background:var(--gold);
-color:#171717;
-border:0;
-border-radius:9px;
-padding:12px 17px;
-font-weight:bold;
-cursor:pointer;
-}
-.btn.dark{background:var(--dark);color:white}
-.btn.outline{background:white;border:1px solid #ccc}
-.btn.full{width:100%}
-footer{
-background:var(--dark);
-color:#cbd2df;
-text-align:center;
-padding:28px;
-margin-top:35px;
-font-size:13px;
-}
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#0009;
-z-index:5;
-overflow:auto;
-padding:15px;
-}
-.modalbox{
-background:white;
-max-width:500px;
-margin:20px auto;
-border-radius:16px;
-padding:22px;
-}
-.modalbox input{
-width:100%;
-padding:12px;
-margin:7px 0 14px;
-border:1px solid #ccd2dc;
-border-radius:8px;
-}
-.numbers{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:7px;
-margin:12px 0;
-}
-.num{
-padding:10px 2px;
-border:1px solid #ddd;
-background:white;
-border-radius:7px;
-cursor:pointer;
-}
-.num.selected{
-background:var(--gold);
-border-color:var(--gold);
-}
-.notice{
-background:#fff7e5;
-padding:12px;
-border-radius:9px;
-font-size:13px;
-line-height:1.7;
-}
-.admin{
-display:none;
-background:white;
-padding:20px;
-border-radius:14px;
-margin-top:20px;
-}
-.admin input{
-width:100%;
-padding:10px;
-margin:5px 0 12px;
-border:1px solid #ccc;
-border-radius:7px;
-}
-@media(max-width:480px){
-.stats{grid-template-columns:repeat(3,1fr)}
-.stat strong{font-size:18px}
-.hero{padding:35px 15px}
-}
+:root{--dark:#101827;--gold:#d9a83e;--bg:#f4f6fa;--white:#fff;--muted:#687386}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}
+header{background:var(--dark);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800}.brand span{color:var(--gold)}select,button,input,textarea{font:inherit}
+select{padding:11px;border-radius:9px;border:1px solid #ddd}.hero{background:linear-gradient(120deg,#101827,#253750);color:white;padding:45px 6%;text-align:center}
+.hero h1{font-size:clamp(27px,6vw,43px)}.hero p{color:#d4dce8;line-height:1.8}.gold{color:var(--gold)}
+.container{max-width:1100px;margin:auto;padding:25px 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:white;border-radius:13px;padding:16px 6px;text-align:center;box-shadow:0 3px 15px #1522380d}
+.stat strong{font-size:22px;color:#b88724;display:block}.stat small{color:var(--muted)}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.car{background:white;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #15223812}
+.car img{width:100%;height:190px;object-fit:cover;background:#ddd}.carbody{padding:17px}.carbody h3{margin:0 0 8px}
+.details{color:var(--muted);font-size:14px;line-height:1.8}.price{font-size:22px;font-weight:800;color:#ad7919;margin:12px 0}
+.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.btn.dark{background:var(--dark);color:white}.btn.outline{background:white;border:1px solid #ccc}.btn.full{width:100%}
+footer{background:var(--dark);color:#cbd2df;text-align:center;padding:28px;margin-top:35px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;overflow:auto;padding:15px}
+.modalbox{background:white;max-width:500px;margin:20px auto;border-radius:16px;padding:22px}
+.modalbox input,.modalbox textarea,.admin input,.admin textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd2dc;border-radius:8px}
+.notice{background:#fff7e5;padding:12px;border-radius:9px;font-size:13px;line-height:1.7}
+.admin{display:none;background:white;padding:20px;border-radius:14px;margin-top:20px}
+.admin input,.admin textarea{margin:5px 0 12px}.admin-card{border:1px solid #e2e6ed;padding:12px;border-radius:10px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:13px}
+#status{margin:12px 0;font-weight:bold}.danger{background:#a52a2a;color:#fff}
+@media(max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:18px}.hero{padding:35px 15px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="brand">🚘 <span id="brand">CAR KONKOLATA</span></div>
-
-<select id="language" onchange="setLanguage(this.value)">
-<option value="en">🇬🇧 English</option>
-<option value="am">🇪🇹 አማርኛ</option>
-<option value="ar">🇸🇦 العربية</option>
-<option value="om">🇪🇹 Afaan Oromoo</option>
-</select>
+ <div class="brand">🚘 <span id="brand">CAR KONKOLATA</span></div>
+ <select id="language" aria-label="Language">
+  <option value="en">🇬🇧 English</option><option value="am">🇪🇹 አማርኛ</option>
+  <option value="ar">🇸🇦 العربية</option><option value="om">🇪🇹 Afaan Oromoo</option>
+ </select>
 </header>
-
 <section class="hero">
-<div class="gold">GETACHEW FIKADU JIRATA</div>
-<h1 id="welcome">Your Chance. Your Dream Car.</h1>
-<p id="subtitle">Explore available cars and discover their lottery details.</p>
-
-<div class="countdown">
-<div class="time"><strong id="days">00</strong><small id="dayLabel">Days</small></div>
-<div class="time"><strong id="hours">00</strong><small id="hourLabel">Hours</small></div>
-<div class="time"><strong id="minutes">00</strong><small id="minuteLabel">Minutes</small></div>
-<div class="time"><strong id="seconds">00</strong><small id="secondLabel">Seconds</small></div>
-</div>
-<div class="gold" id="countlabel">Sample countdown</div>
+ <div class="gold">GETACHEW FIKADU JIRATA</div>
+ <h1 id="welcome">Your Chance. Your Dream Car.</h1>
+ <p id="subtitle">Explore available cars and discover their details.</p>
+ <div class="gold" id="countlabel">Car listings</div>
 </section>
-
 <main class="container">
-
-<div class="stats">
-<div class="stat">
-<strong id="total">4,000</strong>
-<small id="totalLabel">Total tickets</small>
-</div>
-<div class="stat">
-<strong id="sold">0</strong>
-<small id="soldLabel">Confirmed</small>
-</div>
-<div class="stat">
-<strong id="left">4,000</strong>
-<small id="leftLabel">Remaining</small>
-</div>
-</div>
-
-<h2 id="carsTitle">🚗 Available Cars</h2>
-<div class="cars" id="cars"></div>
-
-<div style="text-align:center;margin-top:35px">
-<button class="btn dark" onclick="adminToggle()" id="adminButton">Admin Preview</button>
-</div>
-
-<section class="admin" id="admin">
-<h2 id="adminTitle">⚙️ Admin Preview</h2>
-
-<div class="notice" id="adminNotice">
-Demonstration only. Secure administrator access and database controls will be connected through Supabase.
-</div>
-
-<label id="brandLabel">Website name</label>
-<input id="newBrand" placeholder="Website name">
-
-<label id="priceLabel">First car ticket price (ETB)</label>
-<input id="newPrice" type="number">
-
-<label id="limitLabel">First car total tickets</label>
-<input id="newTotal" type="number">
-
-<label id="dateLabel">Lottery closing date</label>
-<input id="newDate" type="datetime-local">
-
-<button class="btn full" onclick="previewSettings()" id="savePreview">Preview settings</button>
-<p id="adminMessage"></p>
-</section>
-
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong><small id="totalLabel">Total tickets</small></div>
+  <div class="stat"><strong id="sold">0</strong><small id="soldLabel">Confirmed</small></div>
+  <div class="stat"><strong id="left">0</strong><small id="leftLabel">Remaining</small></div>
+ </div>
+ <h2 id="carsTitle">🚗 Available Cars</h2>
+ <div class="cars" id="cars"><p>Loading cars…</p></div>
+ <div style="text-align:center;margin-top:35px"><button class="btn dark" id="adminButton">Administrator</button></div>
+ <section class="admin" id="admin">
+  <h2 id="adminTitle">⚙️ Administrator</h2>
+  <div id="loginPanel">
+   <p id="loginInfo">Sign in with your administrator email and password.</p>
+   <label id="emailLabel">Email</label><input id="adminEmail" type="email" autocomplete="username">
+   <label id="passwordLabel">Password</label><input id="adminPassword" type="password" autocomplete="current-password">
+   <button class="btn full" id="loginButton">Sign in</button>
+  </div>
+  <div id="adminPanel" style="display:none">
+   <p id="signedInAs"></p><button class="btn outline" id="logoutButton">Sign out</button>
+   <h3 id="addCarTitle">Add a car listing</h3>
+   <label id="carNameLabel">Car name / model</label><input id="carName">
+   <div class="row"><div><label id="yearLabel">Year</label><input id="carYear"></div><div><label id="priceLabel">Ticket price (ETB) — demo display</label><input id="carPrice" type="number" min="0" step="0.01"></div></div>
+   <div class="row"><div><label id="limitLabel">Ticket quantity — demo display</label><input id="carLimit" type="number" min="1" value="100"></div><div><label id="dateLabel">Closing date</label><input id="carDate" type="datetime-local"></div></div>
+   <label id="descriptionLabel">Description</label><textarea id="carDescription" rows="3"></textarea>
+   <label id="imageLabel">Car photo</label><input id="carImage" type="file" accept="image/jpeg,image/png,image/webp">
+   <label><input id="publishCar" type="checkbox" style="width:auto"> <span id="publishLabel">Publish this listing</span></label>
+   <button class="btn full" id="saveCarButton">Save car listing</button>
+   <p id="adminMessage"></p>
+   <h3 id="inquiriesTitle">Customer inquiries</h3><div id="inquiries"><p class="muted">Loading…</p></div>
+  </div>
+ </section>
 </main>
-
-<div class="modal" id="ticketModal">
-<div class="modalbox">
-
-<button class="btn outline" onclick="closeModal()">✕</button>
-
-<h2 id="modalTitle">Request tickets</h2>
-
-<label id="nameLabel">Full name</label>
-<input id="customerName" placeholder="Your full name">
-
-<label id="phoneLabel">Phone number</label>
-<input id="customerPhone" type="tel" placeholder="09XXXXXXXX">
-
-<p id="chooseText">Choose your ticket numbers:</p>
-<div class="numbers" id="numbers"></div>
-
-<p id="selectionCount">Selected: 0</p>
-
-<div class="notice">
-<b id="paymentHeading">Payment instructions</b>
-<br>
-<span id="paymentInfo">Sample account: Not configured yet. Actual account details will be supplied by the administrator.</span>
+<div class="modal" id="inquiryModal">
+ <div class="modalbox">
+  <button class="btn outline" id="closeModal">✕</button>
+  <h2 id="modalTitle">Ask about this car</h2>
+  <p id="modalCar"></p>
+  <label id="nameLabel">Full name</label><input id="customerName" autocomplete="name">
+  <label id="phoneLabel">Phone number</label><input id="customerPhone" type="tel" autocomplete="tel">
+  <label id="messageLabel">Message (optional)</label><textarea id="customerMessage" rows="3"></textarea>
+  <div class="notice" id="demoNotice">This form sends an inquiry only. It does not reserve tickets, accept payment, or enter anyone into a lottery.</div>
+  <button class="btn full" id="submitInquiry">Send inquiry</button><p id="requestMessage"></p>
+ </div>
 </div>
+<footer><div id="footerName">CAR KONKOLATA</div><p>Getachew Fikadu Jirata · Ethiopia</p><p>© 2026 · All rights reserved</p><small id="footerNotice">Informational demo. No lottery entries or payments are processed.</small></footer>
 
-<p id="screenshotLabel">Payment screenshot (demo only)</p>
-<input type="file" accept="image/*" id="paymentImage">
-
-<label id="transactionLabel">Transaction ID</label>
-<input id="transactionId" placeholder="Payment reference">
-
-<button class="btn full" onclick="submitDemo()" id="submitButton">Submit demo request</button>
-
-<p id="requestMessage"></p>
-</div>
-</div>
-
-<footer>
-<div id="footerName">CAR KONKOLATA</div>
-<p>Getachew Fikadu Jirata · Ethiopia</p>
-<p>© 2026 · All rights reserved</p>
-<small id="footerNotice">Demonstration interface. No real lottery entries or payments are processed.</small>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* Supabase project connection: publishable key is designed for browser use.
+   Never put a service_role or secret key in this file. */
+const SUPABASE_URL = "https://vheraobqnjjgvjsetuuo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TwgayqoyX0zr9jJeeXc01A";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const translations={
-
-en:{
-welcome:"Your Chance. Your Dream Car.",
-subtitle:"Explore available cars and discover their lottery details.",
-cars:"🚗 Available Cars",
-total:"Total tickets",sold:"Confirmed",left:"Remaining",
-days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",
-buy:"Select Tickets",request:"Request tickets",
-choose:"Choose your ticket numbers:",
-selected:"Selected",
-name:"Full name",phone:"Phone number",
-admin:"Admin Preview",adminTitle:"⚙️ Admin Preview",
-adminNotice:"Demonstration only. Secure administrator access and database controls will be connected through Supabase.",
-brand:"Website name",price:"First car ticket price (ETB)",
-limit:"First car total tickets",date:"Lottery closing date",
-save:"Preview settings",payment:"Payment instructions",
-paymentInfo:"Sample account: Not configured yet. Actual account details will be supplied by the administrator.",
-screenshot:"Payment screenshot (demo only)",
-transaction:"Transaction ID",submit:"Submit demo request",
-footer:"Demonstration interface. No real lottery entries or payments are processed.",
-count:"Sample countdown",
-required:"Please enter your name, phone number and select at least one ticket.",
-demo:"DEMO ONLY: Your sample request was not sent or saved. Supabase connection is next."
-},
-
-am:{
-welcome:"ዕድልዎን ይሞክሩ። የህልም መኪናዎን ይመልከቱ።",
-subtitle:"ያሉትን መኪናዎች እና የዕጣ መረጃዎችን ይመልከቱ።",
-cars:"🚗 ያሉ መኪናዎች",
-total:"ጠቅላላ ቲኬቶች",sold:"የተረጋገጡ",left:"የቀሩ",
-days:"ቀናት",hours:"ሰዓታት",minutes:"ደቂቃዎች",seconds:"ሰከንዶች",
-buy:"ቲኬት ይምረጡ",request:"ቲኬት ይጠይቁ",
-choose:"የቲኬት ቁጥሮችን ይምረጡ፡",
-selected:"የመረጡት",
-name:"ሙሉ ስም",phone:"ስልክ ቁጥር",
-admin:"የአስተዳዳሪ ቅድመ እይታ",
-adminTitle:"⚙️ የአስተዳዳሪ ቅድመ እይታ",
-adminNotice:"ይህ ለሙከራ ብቻ ነው።",
-brand:"የድረ-ገጽ ስም",price:"የመጀመሪያው መኪና የቲኬት ዋጋ (ብር)",
-limit:"የመጀመሪያው መኪና ጠቅላላ ቲኬቶች",
-date:"የዕጣ መዝጊያ ቀን",
-save:"ቅድመ እይታን አስቀምጥ",
-payment:"የክፍያ መመሪያ",
-paymentInfo:"የናሙና ሂሳብ ገና አልተዘጋጀም።",
-screenshot:"የክፍያ ስክሪንሾት (ሙከራ)",
-transaction:"የግብይት መለያ",
-submit:"የሙከራ ጥያቄ ላክ",
-footer:"የሙከራ ድረ-ገጽ። እውነተኛ ክፍያ አይቀበልም።",
-count:"የናሙና ቆጠራ",
-required:"እባክዎ ስም፣ ስልክ እና የቲኬት ቁጥር ይምረጡ።",
-demo:"ይህ ሙከራ ብቻ ነው። ጥያቄው አልተላከም ወይም አልተቀመጠም።"
-},
-
-ar:{
-welcome:"فرصتك. سيارة أحلامك.",
-subtitle:"اكتشف السيارات المتاحة وتفاصيل السحب.",
-cars:"🚗 السيارات المتاحة",
-total:"إجمالي التذاكر",sold:"المؤكدة",left:"المتبقية",
-days:"أيام",hours:"ساعات",minutes:"دقائق",seconds:"ثوانٍ",
-buy:"اختر التذاكر",request:"طلب التذاكر",
-choose:"اختر أرقام التذاكر:",
-selected:"المحدد",
-name:"الاسم الكامل",phone:"رقم الهاتف",
-admin:"معاينة المسؤول",adminTitle:"⚙️ لوحة المسؤول",
-adminNotice:"هذه نسخة تجريبية فقط.",
-brand:"اسم الموقع",price:"سعر تذكرة السيارة الأولى",
-limit:"إجمالي تذاكر السيارة الأولى",
-date:"موعد إغلاق السحب",
-save:"معاينة الإعدادات",payment:"تعليمات الدفع",
-paymentInfo:"الحساب التجريبي غير جاهز بعد.",
-screenshot:"صورة الدفع (تجريبي)",
-transaction:"رقم المعاملة",submit:"إرسال طلب تجريبي",
-footer:"نسخة تجريبية. لا تتم معالجة المدفوعات الحقيقية.",
-count:"العد التنازلي التجريبي",
-required:"يرجى إدخال الاسم والهاتف واختيار تذكرة واحدة على الأقل.",
-demo:"تجريبي فقط: لم يتم إرسال طلبك أو حفظه."
-},
-
-om:{
-welcome:"Carraa kee. Konkolaataa abjuu kee.",
-subtitle:"Konkolaattota jiran ilaali, odeeffannoo carraa argadhu.",
-cars:"🚗 Konkolaattota Jiran",
-total:"Waliigala tikkeettii",sold:"Kan mirkanaa'an",left:"Kan hafan",
-days:"Guyyaa",hours:"Sa'aatii",minutes:"Daqiiqaa",seconds:"Sekondii",
-buy:"Tikkeettii Filadhu",request:"Tikkeettii Gaafadhu",
-choose:"Lakkoofsa tikkeettii filadhu:",
-selected:"Kan filatame",
-name:"Maqaa guutuu",phone:"Lakkoofsa bilbilaa",
-admin:"Agarsiisa Bulchaa",adminTitle:"⚙️ Agarsiisa Bulchaa",
-adminNotice:"Kun yaalii qofa. Sirni bulchiinsaa fi kuusaan odeeffannoo Supabase waliin walqabsiifama.",
-brand:"Maqaa marsariitichaa",price:"Gatii tikkeettii konkolaataa jalqabaa (ETB)",
-limit:"Waliigala tikkeettii konkolaataa jalqabaa",
-date:"Guyyaa carraan itti cufamu",
-save:"Jijjiirama agarsiisi",
-payment:"Qajeelfama kaffaltii",
-paymentInfo:"Herregni fakkeenyaa ammaaf hin qophoofne. Odeeffannoon kaffaltii bulchaan ni kenna.",
-screenshot:"Suuraa kaffaltii (yaalii qofa)",
-transaction:"Lakkoofsa kaffaltii",
-submit:"Gaaffii yaalii ergi",
-footer:"Marsariitii yaalii qofa. Kaffaltiin dhugaa hin raawwatamu.",
-count:"Lakkoofsa yeroo fakkeenyaa",
-required:"Maaloo maqaa, bilbila fi lakkoofsa tikkeettii filadhu.",
-demo:"YAALII QOFA: Gaaffiin kee hin ergamne, hin kuufamnes. Supabase itti aansinee walqabsiifna."
-}
-
+const words={
+en:{welcome:"Your Chance. Your Dream Car.",subtitle:"Explore available cars and discover their details.",cars:"🚗 Available Cars",total:"Total tickets (demo)",sold:"Confirmed",left:"Remaining (demo)",buy:"Ask about this car",admin:"Administrator",adminTitle:"⚙️ Administrator",loginInfo:"Sign in with your administrator email and password.",email:"Email",password:"Password",login:"Sign in",logout:"Sign out",add:"Add a car listing",carName:"Car name / model",year:"Year",price:"Ticket price (ETB) — demo display",limit:"Ticket quantity — demo display",date:"Closing date",description:"Description",image:"Car photo",publish:"Publish this listing",save:"Save car listing",inquiries:"Customer inquiries",ask:"Ask about this car",name:"Full name",phone:"Phone number",message:"Message (optional)",notice:"This form sends an inquiry only. It does not reserve tickets, accept payment, or enter anyone into a lottery.",send:"Send inquiry",footer:"Informational demo. No lottery entries or payments are processed.",loading:"Loading car listings…",none:"No published cars yet.",bad:"Please enter your name and phone number.",sent:"Your inquiry was sent successfully.",failed:"Could not send inquiry. Please try again.",loginFail:"Sign-in failed. Check your email and password.",saved:"Car listing saved.",deleted:"Car listing deleted.",count:"Car listings",edit:"Edit",delete:"Delete",signAs:"Signed in as",noInquiries:"No customer inquiries yet.",logoutDone:"Signed out."},
+am:{welcome:"ዕድልዎን ይሞክሩ። የህልም መኪናዎን ይመልከቱ።",subtitle:"ያሉትን መኪናዎች እና ዝርዝሮቻቸውን ይመልከቱ።",cars:"🚗 ያሉ መኪናዎች",total:"ጠቅላላ ቲኬቶች (ሙከራ)",sold:"የተረጋገጡ",left:"የቀሩ (ሙከራ)",buy:"ስለዚህ መኪና ይጠይቁ",admin:"አስተዳዳሪ",adminTitle:"⚙️ አስተዳዳሪ",loginInfo:"በአስተዳዳሪ ኢሜይልና የይለፍ ቃል ይግቡ።",email:"ኢሜይል",password:"የይለፍ ቃል",login:"ግባ",logout:"ውጣ",add:"መኪና ይጨምሩ",carName:"የመኪና ስም / ሞዴል",year:"ዓመት",price:"የቲኬት ዋጋ (ብር) — ሙከራ",limit:"የቲኬት ብዛት — ሙከራ",date:"የመዝጊያ ቀን",description:"መግለጫ",image:"የመኪና ፎቶ",publish:"ይህን መኪና አሳይ",save:"መኪናውን አስቀምጥ",inquiries:"የደንበኛ ጥያቄዎች",ask:"ስለዚህ መኪና ይጠይቁ",name:"ሙሉ ስም",phone:"ስልክ ቁጥር",message:"መልዕክት (አማራጭ)",notice:"ይህ ቅጽ ጥያቄ ብቻ ይልካል። ቲኬት አያስይዝም፣ ክፍያ አይቀበልም።",send:"ጥያቄ ላክ",footer:"የመረጃ ሙከራ ብቻ። እውነተኛ ዕጣ ወይም ክፍያ አይካሄድም።",loading:"መኪናዎች በመጫን ላይ…",none:"ገና የታተሙ መኪናዎች የሉም።",bad:"እባክዎ ስምና ስልክ ያስገቡ።",sent:"ጥያቄዎ በተሳካ ሁኔታ ተልኳል።",failed:"ጥያቄውን መላክ አልተቻለም።",loginFail:"መግባት አልተሳካም።",saved:"መኪናው ተቀምጧል።",deleted:"መኪናው ተሰርዟል።",count:"የመኪና ዝርዝሮች",edit:"አስተካክል",delete:"ሰርዝ",signAs:"የገባው",noInquiries:"ገና የደንበኛ ጥያቄ የለም።",logoutDone:"ወጥተዋል።"},
+ar:{welcome:"فرصتك. سيارة أحلامك.",subtitle:"اكتشف السيارات المتاحة وتفاصيلها.",cars:"🚗 السيارات المتاحة",total:"إجمالي التذاكر (تجريبي)",sold:"المؤكدة",left:"المتبقية (تجريبي)",buy:"استفسر عن السيارة",admin:"المسؤول",adminTitle:"⚙️ لوحة المسؤول",loginInfo:"سجّل الدخول ببريد المسؤول وكلمة المرور.",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",logout:"تسجيل الخروج",add:"إضافة سيارة",carName:"اسم السيارة / الطراز",year:"السنة",price:"سعر التذكرة — تجريبي",limit:"عدد التذاكر — تجريبي",date:"تاريخ الإغلاق",description:"الوصف",image:"صورة السيارة",publish:"نشر السيارة",save:"حفظ السيارة",inquiries:"استفسارات العملاء",ask:"استفسر عن السيارة",name:"الاسم الكامل",phone:"رقم الهاتف",message:"رسالة (اختياري)",notice:"هذا النموذج يرسل استفساراً فقط. لا يحجز تذاكر ولا يقبل الدفع.",send:"إرسال الاستفسار",footer:"نسخة معلوماتية تجريبية. لا تتم معالجة تذاكر أو مدفوعات حقيقية.",loading:"جارٍ تحميل السيارات…",none:"لا توجد سيارات منشورة بعد.",bad:"يرجى إدخال الاسم ورقم الهاتف.",sent:"تم إرسال استفسارك بنجاح.",failed:"تعذر إرسال الاستفسار.",loginFail:"فشل تسجيل الدخول.",saved:"تم حفظ السيارة.",deleted:"تم حذف السيارة.",count:"قوائم السيارات",edit:"تعديل",delete:"حذف",signAs:"تم تسجيل الدخول باسم",noInquiries:"لا توجد استفسارات بعد.",logoutDone:"تم تسجيل الخروج."},
+om:{welcome:"Carraa kee. Konkolaataa abjuu kee.",subtitle:"Konkolaattota jiran fi odeeffannoo isaanii ilaali.",cars:"🚗 Konkolaattota Jiran",total:"Waliigala tikkeettii (yaalii)",sold:"Kan mirkanaa'an",left:"Kan hafan (yaalii)",buy:"Waa'ee konkolaataa kana gaafadhu",admin:"Bulchaa",adminTitle:"⚙️ Bulchaa",loginInfo:"Imeelii fi jecha darbii bulchaatiin seeni.",email:"Imeelii",password:"Jecha darbii",login:"Seeni",logout:"Ba'i",add:"Konkolaataa dabali",carName:"Maqaa / moodeela konkolaataa",year:"Bara",price:"Gatii tikkeettii (ETB) — yaalii",limit:"Baay'ina tikkeettii — yaalii",date:"Guyyaa cufiinsaa",description:"Ibsa",image:"Suuraa konkolaataa",publish:"Konkolaataa kana maxxansi",save:"Konkolaataa kuusi",inquiries:"Gaaffii maamiltootaa",ask:"Waa'ee konkolaataa kana gaafadhu",name:"Maqaa guutuu",phone:"Lakkoofsa bilbilaa",message:"Ergaa (filannoo)",notice:"Unkaan kun gaaffii qofa erga. Tikkeettii hin qabatu, kaffaltii hin fudhatu.",send:"Gaaffii ergi",footer:"Marsariitii odeeffannoo yaalii qofa. Tikkeettii fi kaffaltiin dhugaa hin jiru.",loading:"Konkolaattota fe'aa jira…",none:"Ammaaf konkolaataan maxxanfame hin jiru.",bad:"Maaloo maqaa fi lakkoofsa bilbilaa galchi.",sent:"Gaaffiin kee milkaa'inaan ergameera.",failed:"Gaaffii erguun hin danda'amne.",loginFail:"Seenuun hin milkoofne.",saved:"Konkolaataan kuufameera.",deleted:"Konkolaataan haqameera.",count:"Tarree konkolaattotaa",edit:"Fooyyessi",delete:"Haqi",signAs:"Kan seene",noInquiries:"Ammaaf gaaffiin maamilaa hin jiru.",logoutDone:"Baateetta."}
 };
-
-let lang="en";
-let activeCar=0;
-let selectedNumbers=[];
-
-let carsData=[
-{
-name:"Toyota Corolla",
-year:"2024",
-price:100,
-total:4000,
-sold:0,
-image:"https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=900"
-},
-{
-name:"Hyundai Tucson",
-year:"2024",
-price:200,
-total:3000,
-sold:0,
-image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900"
+let lang="en", cars=[], selectedCar=null, editingId=null;
+const $=id=>document.getElementById(id), t=()=>words[lang];
+function setText(id,key){$(id).textContent=t()[key]||key}
+function setLanguage(value){
+ lang=value;document.documentElement.lang=value;document.documentElement.dir=value==="ar"?"rtl":"ltr";
+ const map={welcome:"welcome",subtitle:"subtitle",carsTitle:"cars",totalLabel:"total",soldLabel:"sold",leftLabel:"left",adminButton:"admin",adminTitle:"adminTitle",loginInfo:"loginInfo",emailLabel:"email",passwordLabel:"password",loginButton:"login",logoutButton:"logout",addCarTitle:"add",carNameLabel:"carName",yearLabel:"year",priceLabel:"price",limitLabel:"limit",dateLabel:"date",descriptionLabel:"description",imageLabel:"image",publishLabel:"publish",saveCarButton:"save",inquiriesTitle:"inquiries",modalTitle:"ask",nameLabel:"name",phoneLabel:"phone",messageLabel:"message",demoNotice:"notice",submitInquiry:"send",footerNotice:"footer",countlabel:"count"};
+ Object.entries(map).forEach(([id,key])=>setText(id,key));renderCars();
 }
-];
-
-let endDate=Date.now()+12*86400000;
-
-const $=id=>document.getElementById(id);
-
-function setLanguage(l){
-lang=l;
-document.documentElement.lang=l;
-document.documentElement.dir=l==="ar"?"rtl":"ltr";
-
-const t=translations[l];
-
-$("welcome").textContent=t.welcome;
-$("subtitle").textContent=t.subtitle;
-$("carsTitle").textContent=t.cars;
-$("totalLabel").textContent=t.total;
-$("soldLabel").textContent=t.sold;
-$("leftLabel").textContent=t.left;
-$("adminButton").textContent=t.admin;
-$("adminTitle").textContent=t.adminTitle;
-$("adminNotice").textContent=t.adminNotice;
-$("brandLabel").textContent=t.brand;
-$("priceLabel").textContent=t.price;
-$("limitLabel").textContent=t.limit;
-$("dateLabel").textContent=t.date;
-$("savePreview").textContent=t.save;
-$("chooseText").textContent=t.choose;
-$("nameLabel").textContent=t.name;
-$("phoneLabel").textContent=t.phone;
-$("paymentHeading").textContent=t.payment;
-$("paymentInfo").textContent=t.paymentInfo;
-$("screenshotLabel").textContent=t.screenshot;
-$("transactionLabel").textContent=t.transaction;
-$("submitButton").textContent=t.submit;
-$("footerNotice").textContent=t.footer;
-$("countlabel").textContent=t.count;
-
-$("dayLabel").textContent=t.days;
-$("hourLabel").textContent=t.hours;
-$("minuteLabel").textContent=t.minutes;
-$("secondLabel").textContent=t.seconds;
-
-$("customerName").placeholder=t.name;
-$("customerPhone").placeholder=t.phone;
-
-renderCars();
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadCars(){
+ $("cars").textContent=t().loading;
+ const {data,error}=await db.from("cars").select("*").eq("is_published",true).order("created_at",{ascending:false});
+ if(error){$("cars").textContent="Could not load listings. Check Supabase connection and table permissions.";console.error(error);return;}
+ cars=data||[];renderCars();
 }
-
 function renderCars(){
-const container=$("cars");
-container.innerHTML="";
-
-carsData.forEach((c,i)=>{
-const card=document.createElement("article");
-card.className="car";
-
-const img=document.createElement("img");
-img.src=c.image;
-img.alt=c.name;
-img.onerror=()=>{img.src="https://placehold.co/800x500?text=Car+Photo"};
-
-const body=document.createElement("div");
-body.className="carbody";
-
-const title=document.createElement("h3");
-title.textContent=c.name+" "+c.year;
-
-const details=document.createElement("div");
-details.className="details";
-details.textContent=
-"Tickets: "+c.total.toLocaleString()+
-" | Remaining: "+(c.total-c.sold).toLocaleString();
-
-const price=document.createElement("div");
-price.className="price";
-price.textContent=c.price+" ETB / ticket";
-
-const button=document.createElement("button");
-button.className="btn full";
-button.textContent=translations[lang].buy;
-button.onclick=()=>openTickets(i);
-
-body.append(title,details,price,button);
-card.append(img,body);
-container.appendChild(card);
-});
-
-$("total").textContent=carsData[0].total.toLocaleString();
-$("sold").textContent=carsData[0].sold.toLocaleString();
-$("left").textContent=(carsData[0].total-carsData[0].sold).toLocaleString();
+ const host=$("cars");if(!host)return;host.innerHTML="";
+ if(!cars.length){host.textContent=t().none;$("total").textContent="0";$("sold").textContent="0";$("left").textContent="0";return;}
+ let total=0,sold=0;
+ cars.forEach(c=>{
+  const limit=Number(c.demo_ticket_limit||0),confirmed=Number(c.sold_count||0);total+=limit;sold+=confirmed;
+  const card=document.createElement("article");card.className="car";
+  const img=document.createElement("img");img.src=(c.image_urls&&c.image_urls[0])||"https://placehold.co/800x500?text=Car+Photo";img.alt=c.name||"Car";img.onerror=()=>{img.src="https://placehold.co/800x500?text=Car+Photo"};
+  const body=document.createElement("div");body.className="carbody";
+  const h=document.createElement("h3");h.textContent=(c.name||"Car")+" "+(c.year||"");
+  const d=document.createElement("div");d.className="details";d.textContent=(c.description||"")+" · "+limit.toLocaleString()+" tickets (demo)";
+  const p=document.createElement("div");p.className="price";p.textContent=Number(c.demo_ticket_price_etb||0).toLocaleString()+" ETB (demo display)";
+  const b=document.createElement("button");b.className="btn full";b.textContent=t().buy;b.onclick=()=>openInquiry(c);
+  body.append(h,d,p,b);card.append(img,body);host.append(card);
+ });
+ $("total").textContent=total.toLocaleString();$("sold").textContent=sold.toLocaleString();$("left").textContent=Math.max(0,total-sold).toLocaleString();
 }
-
-function openTickets(i){
-activeCar=i;
-selectedNumbers=[];
-
-const c=carsData[i];
-$("modalTitle").textContent=c.name+" — "+translations[lang].request;
-$("numbers").innerHTML="";
-
-for(let n=1;n<=Math.min(c.total,100);n++){
-const b=document.createElement("button");
-b.className="num";
-b.textContent=String(n).padStart(5,"0");
-
-b.onclick=()=>{
-if(selectedNumbers.includes(n)){
-selectedNumbers=selectedNumbers.filter(x=>x!==n);
-b.classList.remove("selected");
-}else if(selectedNumbers.length<10){
-selectedNumbers.push(n);
-b.classList.add("selected");
-}
-$("selectionCount").textContent=translations[lang].selected+": "+selectedNumbers.length;
+function openInquiry(car){selectedCar=car;$("modalCar").textContent=car.name||"";$("requestMessage").textContent="";$("customerName").value="";$("customerPhone").value="";$("customerMessage").value="";$("inquiryModal").style.display="block";}
+function closeModal(){$("inquiryModal").style.display="none";}
+$("closeModal").onclick=closeModal;
+$("submitInquiry").onclick=async()=>{
+ const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),message=$("customerMessage").value.trim();
+ if(!name||!phone){$("requestMessage").textContent=t().bad;return;}
+ const {error}=await db.from("customer_inquiries").insert({car_id:selectedCar?.id||null,full_name:name,phone,message:("Car inquiry: "+(selectedCar?.name||"")+(message?" — "+message:"")).slice(0,1000)});
+ $("requestMessage").textContent=error?t().failed:t().sent;
+ if(error)console.error(error);
+ if(!error){$("customerName").value="";$("customerPhone").value="";$("customerMessage").value="";}
 };
-
-$("numbers").appendChild(b);
+$("adminButton").onclick=()=>{$("admin").style.display=$("admin").style.display==="block"?"none":"block";};
+$("loginButton").onclick=async()=>{
+ const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){$("adminMessage").textContent=t().loginFail;console.error(error);return;}
+ $("loginPanel").style.display="none";$("adminPanel").style.display="block";$("signedInAs").textContent=t().signAs+": "+data.user.email;
+ await loadAdminCars();await loadInquiries();
+};
+$("logoutButton").onclick=async()=>{await db.auth.signOut();$("adminPanel").style.display="none";$("loginPanel").style.display="block";$("adminMessage").textContent=t().logoutDone;};
+async function loadAdminCars(){
+ const {data,error}=await db.from("cars").select("*").order("created_at",{ascending:false});
+ if(error){$("adminMessage").textContent="Could not load admin listings.";return;}
+ const host=$("inquiries"); // listings are shown above the inquiry list
+ let old=$("adminCars");if(old)old.remove();
+ const wrap=document.createElement("div");wrap.id="adminCars";wrap.innerHTML="<h3>Existing listings</h3>";
+ (data||[]).forEach(c=>{
+  const item=document.createElement("div");item.className="admin-card";
+  const title=document.createElement("strong");title.textContent=c.name+" "+(c.year||"");
+  const status=document.createElement("span");status.className="muted";status.textContent=c.is_published?" · Published":" · Hidden";
+  const edit=document.createElement("button");edit.className="btn outline";edit.textContent=t().edit;edit.onclick=()=>fillCarForm(c);
+  const del=document.createElement("button");del.className="btn danger";del.textContent=t().delete;del.onclick=()=>deleteCar(c.id);
+  item.append(title,status,document.createElement("br"),edit,del);wrap.append(item);
+ });
+ $("adminPanel").insertBefore(wrap,$("inquiriesTitle"));
 }
-
-$("selectionCount").textContent=translations[lang].selected+": 0";
-$("requestMessage").textContent="";
-$("ticketModal").style.display="block";
+function fillCarForm(c){
+ editingId=c.id;$("carName").value=c.name||"";$("carYear").value=c.year||"";$("carPrice").value=c.demo_ticket_price_etb||0;$("carLimit").value=c.demo_ticket_limit||100;
+ $("carDate").value=c.closing_date?new Date(c.closing_date).toISOString().slice(0,16):"";$("carDescription").value=c.description||"";$("publishCar").checked=!!c.is_published;
+ $("adminMessage").textContent="Editing: "+c.name;
 }
-
-function closeModal(){
-$("ticketModal").style.display="none";
+async function deleteCar(id){
+ if(!confirm("Delete this car listing?"))return;
+ const {error}=await db.from("cars").delete().eq("id",id);
+ $("adminMessage").textContent=error?"Delete failed.":t().deleted;if(error)console.error(error);
+ await loadAdminCars();await loadCars();
 }
-
-function submitDemo(){
-const name=$("customerName").value.trim();
-const phone=$("customerPhone").value.trim();
-
-if(!name||!phone||selectedNumbers.length===0){
-$("requestMessage").textContent=translations[lang].required;
-return;
+$("saveCarButton").onclick=async()=>{
+ const name=$("carName").value.trim(),limit=Number($("carLimit").value),price=Number($("carPrice").value);
+ if(!name||!Number.isInteger(limit)||limit<1||price<0){$("adminMessage").textContent="Enter a car name, valid ticket quantity, and non-negative price.";return;}
+ let imageUrls=[];
+ const file=$("carImage").files[0];
+ if(file){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){$("adminMessage").textContent="Use JPG, PNG, or WEBP up to 10 MB.";return;}
+  const path=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const {error:upErr}=await db.storage.from("car-photos").upload(path,file,{upsert:false});
+  if(upErr){$("adminMessage").textContent="Photo upload failed. Check storage policies.";console.error(upErr);return;}
+  const {data}=db.storage.from("car-photos").getPublicUrl(path);imageUrls=[data.publicUrl];
+ }
+ const payload={name,year:$("carYear").value.trim(),description:$("carDescription").value.trim(),demo_ticket_price_etb:price,demo_ticket_limit:limit,closing_date:$("carDate").value?new Date($("carDate").value).toISOString():null,is_published:$("publishCar").checked};
+ if(imageUrls.length)payload.image_urls=imageUrls;
+ let result;
+ if(editingId)result=await db.from("cars").update(payload).eq("id",editingId);
+ else result=await db.from("cars").insert(payload);
+ if(result.error){$("adminMessage").textContent="Save failed. Check admin login and database policies.";console.error(result.error);return;}
+ editingId=null;$("carName").value="";$("carYear").value="";$("carPrice").value="";$("carLimit").value="100";$("carDate").value="";$("carDescription").value="";$("carImage").value="";$("publishCar").checked=false;
+ $("adminMessage").textContent=t().saved;await loadAdminCars();await loadCars();
+};
+async function loadInquiries(){
+ const {data,error}=await db.from("customer_inquiries").select("id,full_name,phone,message,created_at,car_id").order("created_at",{ascending:false}).limit(100);
+ const host=$("inquiries");host.innerHTML="";
+ if(error){host.textContent="Could not load inquiries. Check admin permissions.";console.error(error);return;}
+ if(!data?.length){host.textContent=t().noInquiries;return;}
+ data.forEach(q=>{const d=document.createElement("div");d.className="admin-card";const b=document.createElement("strong");b.textContent=q.full_name+" · "+q.phone;const p=document.createElement("p");p.textContent=q.message||"—";const time=document.createElement("small");time.textContent=new Date(q.created_at).toLocaleString();d.append(b,p,time);host.append(d);});
 }
-
-$("requestMessage").textContent=translations[lang].demo;
+async function restoreSession(){
+ const {data}=await db.auth.getSession();
+ if(data.session){$("loginPanel").style.display="none";$("adminPanel").style.display="block";$("signedInAs").textContent=t().signAs+": "+data.session.user.email;await loadAdminCars();await loadInquiries();}
 }
-
-function adminToggle(){
-const a=$("admin");
-a.style.display=a.style.display==="block"?"none":"block";
-}
-
-function previewSettings(){
-const brand=$("newBrand").value.trim();
-const price=Number($("newPrice").value);
-const total=Number($("newTotal").value);
-
-if(brand){
-$("brand").textContent=brand;
-$("footerName").textContent=brand;
-}
-
-if(price>0)carsData[0].price=price;
-
-if(total>0){
-carsData[0].total=total;
-carsData[0].sold=Math.min(carsData[0].sold,total);
-}
-
-if($("newDate").value){
-const d=new Date($("newDate").value).getTime();
-if(Number.isFinite(d))endDate=d;
-}
-
-renderCars();
-$("adminMessage").textContent="Preview updated in this browser only. Changes are not permanently saved.";
-}
-
-function countdown(){
-const remaining=Math.max(0,endDate-Date.now());
-
-const values=[
-Math.floor(remaining/86400000),
-Math.floor(remaining/3600000)%24,
-Math.floor(remaining/60000)%60,
-Math.floor(remaining/1000)%60
-];
-
-["days","hours","minutes","seconds"].forEach((id,i)=>{
-$(id).textContent=String(values[i]).padStart(2,"0");
-});
-}
-
-setLanguage("en");
-countdown();
-setInterval(countdown,1000);
-
+setLanguage("en");loadCars();restoreSession();
 </script>
 </body>
 </html>
