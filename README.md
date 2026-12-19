@@ -1,0 +1,2 @@
+# Getachew_Fikadu_Jirata_car_lottery
+Official multilingual car lottery website
