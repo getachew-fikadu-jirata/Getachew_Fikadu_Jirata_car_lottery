@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Car Konkolata | Getachew Fikadu Jirata</title>
+<style>
+:root{--bg:#f4f6fa;--dark:#101827;--gold:#d9a83e;--white:#fff;--muted:#687386}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#172033}
+header{background:var(--dark);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800}
+.brand span{color:var(--gold)}
+select,button,input{font:inherit}
+select{padding:10px;border-radius:9px;border:1px solid #ddd}
+.hero{background:linear-gradient(120deg,#101827,#253750);color:white;padding:45px 6%;text-align:center}
+.hero h1{font-size:clamp(27px,6vw,45px);margin:8px 0}
+.hero p{color:#d4dce8;line-height:1.7}
+.gold{color:var(--gold)}
+.container{max-width:1100px;margin:auto;padding:25px 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-5px}
+.stat{background:white;border-radius:13px;padding:16px 8px;text-align:center;box-shadow:0 3px 15px #1522380d}
+.stat strong{font-size:22px;color:#b88724;display:block}
+.stat small{color:var(--muted)}
+h2{margin-top:30px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.car{background:white;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #15223812}
+.car img{width:100%;height:190px;object-fit:cover;background:#ddd}
+.carbody{padding:17px}
+.carbody h3{margin:0 0 8px}
+.details{color:var(--muted);font-size:14px;line-height:1.8}
+.price{font-size:22px;font-weight:800;color:#ad7919;margin:12px 0}
+.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.btn.dark{background:var(--dark);color:white}
+.btn.outline{background:white;border:1px solid #ccc}
+.btn:disabled{opacity:.5}
+.full{width:100%}
+.countdown{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.time{background:#ffffff18;padding:12px;border-radius:10px;min-width:65px}
+.time strong{display:block;font-size:23px}
+.time small{font-size:11px;color:#d9dce4}
+footer{background:var(--dark);color:#cbd2df;text-align:center;padding:28px;margin-top:35px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;overflow:auto;padding:20px}
+.modalbox{background:white;max-width:500px;margin:25px auto;border-radius:16px;padding:22px}
+.modalbox input{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd2dc;border-radius:8px}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.num{padding:10px 2px;border:1px solid #ddd;background:white;border-radius:7px}
+.num.selected{background:var(--gold);border-color:var(--gold)}
+.notice{background:#fff7e5;padding:12px;border-radius:9px;font-size:13px;line-height:1.6}
+.admin{display:none;background:white;padding:20px;border-radius:14px;margin-top:20px}
+.admin input{max-width:100%;width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ccc;border-radius:7px}
+@media(max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:18px}.hero{padding:35px 15px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🚘 <span id="brand">CAR KONKOLATA</span></div>
+  <select id="language" onchange="setLanguage(this.value)">
+    <option value="en">🇬🇧 English</option>
+    <option value="am">🇪🇹 አማርኛ</option>
+    <option value="ar">🇸🇦 العربية</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div class="gold">GETACHEW FIKADU JIRATA</div>
+  <h1 id="welcome">Your Chance. Your Dream Car.</h1>
+  <p id="subtitle">Explore available cars and discover their lottery details.</p>
+  <div class="countdown">
+    <div class="time"><strong id="days">00</strong><small>Days</small></div>
+    <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
+    <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
+    <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
+  </div>
+  <div class="gold" id="countlabel">Sample countdown</div>
+</section>
+
+<main class="container">
+  <div class="stats">
+    <div class="stat"><strong id="total">4,000</strong><small id="totalLabel">Total tickets</small></div>
+    <div class="stat"><strong id="sold">0</strong><small id="soldLabel">Confirmed</small></div>
+    <div class="stat"><strong id="left">4,000</strong><small id="leftLabel">Remaining</small></div>
+  </div>
+
+  <h2 id="carsTitle">🚗 Available Cars</h2>
+  <div class="cars" id="cars"></div>
+
+  <div style="text-align:center;margin-top:35px">
+    <button class="btn dark" onclick="adminToggle()" id="adminButton">Admin Preview</button>
+  </div>
+
+  <section class="admin" id="admin">
+    <h2>⚙️ Admin Preview</h2>
+    <div class="notice">This is a visual demonstration only. Real administrator authentication and database controls will be connected through Supabase.</div>
+    <label>Website name</label>
+    <input id="newBrand" placeholder="Website name">
+    <label>Ticket price (ETB)</label>
+    <input id="newPrice" type="number" placeholder="Ticket price">
+    <label>Total tickets</label>
+    <input id="newTotal" type="number" placeholder="Total tickets">
+    <label>Lottery closing date</label>
+    <input id="newDate" type="datetime-local">
+    <button class="btn full" onclick="previewSettings()">Preview settings</button>
+    <p id="adminMessage"></p>
+  </section>
+</main>
+
+<div class="modal" id="ticketModal">
+  <div class="modalbox">
+    <button class="btn outline" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Request tickets</h2>
+    <label>Full name</label>
+    <input id="customerName" placeholder="Your full name">
+    <label>Phone number</label>
+    <input id="customerPhone" type="tel" placeholder="09XXXXXXXX">
+    <p id="chooseText">Choose your ticket numbers:</p>
+    <div class="numbers" id="numbers"></div>
+    <p id="selectionCount">Selected: 0</p>
+    <div class="notice">
+      <b>Payment instructions</b><br>
+      Sample account: Not configured yet.<br>
+      Actual account details will be supplied by the administrator.
+    </div>
+    <p>Payment screenshot (demo only)</p>
+    <input type="file" accept="image/*" id="paymentImage">
+    <label>Transaction ID</label>
+    <input id="transactionId" placeholder="Payment reference">
+    <button class="btn full" onclick="submitDemo()">Submit demo request</button>
+    <p id="requestMessage"></p>
+  </div>
+</div>
+
+<footer>
+  <div id="footerName">CAR KONKOLATA</div>
+  <p>Getachew Fikadu Jirata · Ethiopia</p>
+  <p>© 2026 · All rights reserved</p>
+  <small>Demonstration interface. No real lottery entries or payments are processed.</small>
+</footer>
+
+<script>
+const translations={
+en:{
+welcome:"Your Chance. Your Dream Car.",
+subtitle:"Explore available cars and discover their lottery details.",
+cars:"🚗 Available Cars",total:"Total tickets",sold:"Confirmed",left:"Remaining",
+days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",
+buy:"Select Tickets",request:"Request tickets",choose:"Choose your ticket numbers:",
+selected:"Selected",name:"Full name",phone:"Phone number",
+admin:"Admin Preview"
+},
+am:{
+welcome:"ዕድልዎን ይሞክሩ። የህልም መኪናዎን ይመልከቱ።",
+subtitle:"ያሉትን መኪናዎች እና የዕጣ መረጃዎችን ይመልከቱ።",
+cars:"🚗 ያሉ መኪናዎች",total:"ጠቅላላ ቲኬቶች",sold:"የተረጋገጡ",left:"የቀሩ",
+days:"ቀን",hours:"ሰዓት",minutes:"ደቂቃ",seconds:"ሰከንድ",
+buy:"ቲኬት ይምረጡ",request:"ቲኬት ይጠይቁ",choose:"የቲኬት ቁጥሮችን ይምረጡ፡",
+selected:"የመረጡት",name:"ሙሉ ስም",phone:"ስልክ ቁጥር",admin:"የአስተዳዳሪ ቅድመ እይታ"
+},
+ar:{
+welcome:"فرصتك. سيارة أحلامك.",
+subtitle:"اكتشف السيارات المتاحة وتفاصيل السحب.",
+cars:"🚗 السيارات المتاحة",total:"إجمالي التذاكر",sold:"المؤكدة",left:"المتبقية",
+days:"أيام",hours:"ساعات",minutes:"دقائق",seconds:"ثوانٍ",
+buy:"اختر التذاكر",request:"طلب التذاكر",choose:"اختر أرقام التذاكر:",
+selected:"المحدد",name:"الاسم الكامل",phone:"رقم الهاتف",admin:"معاينة المسؤول"
+}
+};
+
+let lang="en",activeCar=0,selectedNumbers=[];
+let carsData=[
+{name:"Toyota Corolla",year:"2024",price:100,total:4000,sold:0,image:"https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=900"},
+{name:"Hyundai Tucson",year:"2024",price:200,total:3000,sold:0,image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900"}
+];
+let endDate=Date.now()+12*86400000;
+let chosenLimit=4000;
+
+function setLanguage(l){
+lang=l;
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+let t=translations[l];
+welcome.textContent=t.welcome;
+subtitle.textContent=t.subtitle;
+carsTitle.textContent=t.cars;
+totalLabel.textContent=t.total;
+soldLabel.textContent=t.sold;
+leftLabel.textContent=t.left;
+adminButton.textContent=t.admin;
+document.querySelectorAll(".time small").forEach((e,i)=>e.textContent=[t.days,t.hours,t.minutes,t.seconds][i]);
+renderCars();
+}
+function renderCars(){
+cars.innerHTML="";
+carsData.forEach((c,i)=>{
+let card=document.createElement("article");
+card.className="car";
+card.innerHTML=`<img src="${c.image}" alt="${c.name}" onerror="this.src='https://placehold.co/800x500?text=Car+Photo'">
+<div class="carbody"><h3>${c.name} ${c.year}</h3>
+<div class="details">Tickets: ${c.total.toLocaleString()}<br>Remaining: ${(c.total-c.sold).toLocaleString()}</div>
+<div class="price">${c.price} ETB / ticket</div>
+<button class="btn full" onclick="openTickets(${i})">${translations[lang].buy}</button></div>`;
+cars.appendChild(card);
+});
+total.textContent=carsData[0].total.toLocaleString();
+sold.textContent=carsData[0].sold.toLocaleString();
+left.textContent=(carsData[0].total-carsData[0].sold).toLocaleString();
+}
+function openTickets(i){
+activeCar=i;selectedNumbers=[];
+modalTitle.textContent=carsData[i].name+" — "+translations[lang].request;
+numbers.innerHTML="";
+for(let n=1;n<=Math.min(carsData[i].total,100);n++){
+let b=document.createElement("button");
+b.className="num";b.textContent=String(n).padStart(5,"0");
+b.onclick=()=>{if(selectedNumbers.includes(n)){selectedNumbers=selectedNumbers.filter(x=>x!==n);b.classList.remove("selected")}else if(selectedNumbers.length<10){selectedNumbers.push(n);b.classList.add("selected")}selectionCount.textContent=translations[lang].selected+": "+selectedNumbers.length};
+numbers.appendChild(b);
+}
+selectionCount.textContent=translations[lang].selected+": 0";
+ticketModal.style.display="block";
+}
+function closeModal(){ticketModal.style.display="none"}
+function submitDemo(){
+if(!customerName.value.trim()||!customerPhone.value.trim()||selectedNumbers.length===0){
+requestMessage.textContent="Please enter your name, phone and select at least one number.";return;
+}
+requestMessage.textContent="DEMO ONLY: Your sample request was not sent or saved. Supabase connection is the next step.";
+}
+function adminToggle(){admin.style.display=admin.style.display==="block"?"none":"block"}
+function previewSettings(){
+let b=newBrand.value.trim();
+let p=Number(newPrice.value),n=Number(newTotal.value);
+if(b){brand.textContent=b;footerName.textContent=b}
+if(p>0)carsData[0].price=p;
+if(n>0){carsData[0].total=n;total.textContent=n.toLocaleString();left.textContent=(n-carsData[0].sold).toLocaleString()}
+if(newDate.value)endDate=new Date(newDate.value).getTime();
+renderCars();
+adminMessage.textContent="Preview updated in this browser only. Changes are not permanently saved.";
+}
+function countdown(){
+let d=Math.max(0,endDate-Date.now());
+let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];
+["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
+}
+setLanguage("en");countdown();setInterval(countdown,1000);
+</script>
+</body>
+</html>
