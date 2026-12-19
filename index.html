@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -287,7 +286,6 @@ footer {
 
       <button class="btn full" id="loginButton">Sign in</button>
 
-      <!-- Login errors are displayed HERE, not inside the hidden admin panel. -->
       <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
     </div>
 
@@ -395,7 +393,6 @@ footer {
   </small>
 </footer>
 
-<!-- Supabase JavaScript library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -403,7 +400,6 @@ footer {
 
 /* -------------------------------------------------------
    SUPABASE CONNECTION
-   Use the publishable key only. Never use service_role here.
 ------------------------------------------------------- */
 
 const SUPABASE_URL = "https://vheraobqnjjgvjsetuuo.supabase.co";
@@ -428,6 +424,7 @@ const words = {
 en: {
 welcome:"Your Chance. Your Dream Car.",
 subtitle:"Explore available cars and discover their details.",
+count:"Car listings",
 cars:"🚗 Available Cars",
 total:"Total tickets (demo)",
 sold:"Confirmed",
@@ -483,6 +480,7 @@ loadingCars:"Could not load listings. Check Supabase connection and table permis
 am: {
 welcome:"ዕድልዎን ይሞክሩ። የህልም መኪናዎን ይመልከቱ።",
 subtitle:"ያሉትን መኪናዎች እና ዝርዝሮቻቸውን ይመልከቱ።",
+count:"የመኪና ዝርዝሮች",
 cars:"🚗 ያሉ መኪናዎች",
 total:"ጠቅላላ ቲኬቶች (ሙከራ)",
 sold:"የተረጋገጡ",
@@ -538,6 +536,7 @@ loadingCars:"መኪናዎችን መጫን አልተቻለም።"
 ar: {
 welcome:"فرصتك. سيارة أحلامك.",
 subtitle:"اكتشف السيارات المتاحة وتفاصيلها.",
+count:"قائمة السيارات",
 cars:"🚗 السيارات المتاحة",
 total:"إجمالي التذاكر (تجريبي)",
 sold:"المؤكدة",
@@ -593,6 +592,7 @@ loadingCars:"تعذر تحميل السيارات."
 om: {
 welcome:"Carraa kee. Konkolaataa abjuu kee.",
 subtitle:"Konkolaattota jiran fi odeeffannoo isaanii ilaali.",
+count:"Tarree konkolaattotaa",
 cars:"🚗 Konkolaattota Jiran",
 total:"Waliigala tikkeettii (yaalii)",
 sold:"Kan mirkanaa'an",
@@ -939,7 +939,6 @@ function showAdminMessage(message,isError=false) {
     "status " + (isError ? "error" : "success");
 }
 
-/* Verify that this account exists in admin_users. */
 async function verifyAdmin(userId) {
   const {data,error} = await db
     .from("admin_users")
@@ -969,7 +968,7 @@ async function showAdmin(user) {
 }
 
 /* -------------------------------------------------------
-   LOGIN — CORRECTED ERROR DISPLAY AND LOADING
+   LOGIN
 ------------------------------------------------------- */
 
 $("loginButton").onclick = async () => {
@@ -1020,7 +1019,6 @@ $("loginButton").onclick = async () => {
   }
 };
 
-/* Pressing Enter in the password box also signs in. */
 $("adminPassword").addEventListener("keydown",e => {
   if (e.key === "Enter") $("loginButton").click();
 });
