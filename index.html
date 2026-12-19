@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,22 +58,26 @@ select {
 }
 .stats {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
 }
 .stat {
   background:white;
   border-radius:13px;
-  padding:16px 6px;
+  padding:18px 8px;
   text-align:center;
   box-shadow:0 3px 15px #1522380d;
 }
 .stat strong {
-  font-size:22px;
+  font-size:23px;
   color:#b88724;
   display:block;
+  margin-bottom:6px;
 }
-.stat small { color:var(--muted); }
+.stat small {
+  color:var(--muted);
+  line-height:1.5;
+}
 .cars {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
@@ -211,9 +216,11 @@ footer {
 }
 .hidden { display:none !important; }
 
-@media(max-width:480px) {
-  .stats { grid-template-columns:repeat(3,1fr); }
-  .stat strong { font-size:18px; }
+@media(max-width:600px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .stat strong { font-size:20px; }
   .hero { padding:35px 15px; }
 }
 </style>
@@ -236,20 +243,26 @@ footer {
   <div class="gold">GETACHEW FIKADU JIRATA</div>
   <h1 id="welcome">Your Chance. Your Dream Car.</h1>
   <p id="subtitle">Explore available cars and discover their details.</p>
-  <div class="gold" id="countlabel">Car listings</div>
 </section>
 
 <main class="container">
 
   <div class="stats">
     <div class="stat">
+      <strong id="carCount">0</strong>
+      <small id="countlabel">Car listings</small>
+    </div>
+
+    <div class="stat">
       <strong id="total">0</strong>
       <small id="totalLabel">Total tickets (demo)</small>
     </div>
+
     <div class="stat">
       <strong id="sold">0</strong>
       <small id="soldLabel">Confirmed</small>
     </div>
+
     <div class="stat">
       <strong id="left">0</strong>
       <small id="leftLabel">Remaining (demo)</small>
@@ -398,9 +411,7 @@ footer {
 <script>
 "use strict";
 
-/* -------------------------------------------------------
-   SUPABASE CONNECTION
-------------------------------------------------------- */
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL = "https://vheraobqnjjgvjsetuuo.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TwgayqoyX0zr9jJeeXc01A_36PNfXkC";
@@ -416,9 +427,7 @@ if (window.supabase && window.supabase.createClient) {
   );
 }
 
-/* -------------------------------------------------------
-   TRANSLATIONS
-------------------------------------------------------- */
+/* TRANSLATIONS */
 
 const words = {
 en: {
@@ -652,9 +661,7 @@ let selectedCar = null;
 let editingId = null;
 let existingImages = [];
 
-/* -------------------------------------------------------
-   LANGUAGE
-------------------------------------------------------- */
+/* LANGUAGE */
 
 function tr(key) {
   return words[lang][key] || words.en[key] || key;
@@ -674,6 +681,7 @@ function setLanguage(value) {
     welcome:"welcome",
     subtitle:"subtitle",
     carsTitle:"cars",
+    countlabel:"count",
     totalLabel:"total",
     soldLabel:"sold",
     leftLabel:"left",
@@ -701,19 +709,18 @@ function setLanguage(value) {
     messageLabel:"message",
     demoNotice:"notice",
     submitInquiry:"send",
-    footerNotice:"footer",
-    countlabel:"count"
+    footerNotice:"footer"
   };
 
   Object.entries(map).forEach(([id,key]) => setText(id,key));
   renderCars();
 }
 
-$("language").addEventListener("change",e => setLanguage(e.target.value));
+$("language").addEventListener("change",e => {
+  setLanguage(e.target.value);
+});
 
-/* -------------------------------------------------------
-   CONNECTION CHECK
-------------------------------------------------------- */
+/* CONNECTION CHECK */
 
 function connectionReady() {
   if (!db) {
@@ -724,9 +731,7 @@ function connectionReady() {
   return true;
 }
 
-/* -------------------------------------------------------
-   PUBLIC CAR LISTINGS
-------------------------------------------------------- */
+/* PUBLIC CAR LISTINGS */
 
 async function loadCars() {
   $("cars").textContent = tr("loading");
@@ -758,23 +763,28 @@ function renderCars() {
   const host = $("cars");
   host.innerHTML = "";
 
-  if (!cars.length) {
-    host.textContent = tr("none");
-    $("total").textContent = "0";
-    $("sold").textContent = "0";
-    $("left").textContent = "0";
-    return;
-  }
-
+  const publishedCount = cars.length;
   let total = 0;
   let sold = 0;
 
   cars.forEach(car => {
-    const limit = Number(car.demo_ticket_limit || 0);
-    const confirmed = Number(car.sold_count || 0);
+    total += Number(car.demo_ticket_limit || 0);
+    sold += Number(car.sold_count || 0);
+  });
 
-    total += limit;
-    sold += confirmed;
+  $("carCount").textContent = publishedCount.toLocaleString();
+  $("total").textContent = total.toLocaleString();
+  $("sold").textContent = sold.toLocaleString();
+  $("left").textContent =
+    Math.max(0,total-sold).toLocaleString();
+
+  if (!cars.length) {
+    host.textContent = tr("none");
+    return;
+  }
+
+  cars.forEach(car => {
+    const limit = Number(car.demo_ticket_limit || 0);
 
     const card = document.createElement("article");
     card.className = "car";
@@ -782,7 +792,9 @@ function renderCars() {
     const gallery = document.createElement("div");
     gallery.className = "car-gallery";
 
-    const images = Array.isArray(car.image_urls) ? car.image_urls : [];
+    const images = Array.isArray(car.image_urls)
+      ? car.image_urls
+      : [];
 
     if (images.length) {
       images.forEach(url => {
@@ -790,6 +802,7 @@ function renderCars() {
         img.src = url;
         img.alt = car.name || "Car";
         img.onerror = () => {
+          img.onerror = null;
           img.src = "https://placehold.co/800x500?text=Car+Photo";
         };
         gallery.appendChild(img);
@@ -805,7 +818,8 @@ function renderCars() {
     body.className = "carbody";
 
     const title = document.createElement("h3");
-    title.textContent = (car.name || "Car") + " " + (car.year || "");
+    title.textContent =
+      (car.name || "Car") + " " + (car.year || "");
 
     const description = document.createElement("div");
     description.className = "details";
@@ -830,15 +844,9 @@ function renderCars() {
     card.append(gallery,body);
     host.appendChild(card);
   });
-
-  $("total").textContent = total.toLocaleString();
-  $("sold").textContent = sold.toLocaleString();
-  $("left").textContent = Math.max(0,total-sold).toLocaleString();
 }
 
-/* -------------------------------------------------------
-   CUSTOMER INQUIRIES
-------------------------------------------------------- */
+/* CUSTOMER INQUIRIES */
 
 function openInquiry(car) {
   selectedCar = car;
@@ -918,9 +926,7 @@ $("submitInquiry").onclick = async () => {
   }
 };
 
-/* -------------------------------------------------------
-   ADMIN PANEL
-------------------------------------------------------- */
+/* ADMIN PANEL */
 
 $("adminButton").onclick = () => {
   const panel = $("admin");
@@ -967,9 +973,7 @@ async function showAdmin(user) {
   await loadInquiries();
 }
 
-/* -------------------------------------------------------
-   LOGIN
-------------------------------------------------------- */
+/* LOGIN */
 
 $("loginButton").onclick = async () => {
   if (!connectionReady()) return;
@@ -1027,9 +1031,7 @@ $("adminEmail").addEventListener("keydown",e => {
   if (e.key === "Enter") $("loginButton").click();
 });
 
-/* -------------------------------------------------------
-   LOGOUT
-------------------------------------------------------- */
+/* LOGOUT */
 
 $("logoutButton").onclick = async () => {
   if (!db) return;
@@ -1052,9 +1054,7 @@ $("logoutButton").onclick = async () => {
   }
 };
 
-/* -------------------------------------------------------
-   ADMIN CAR LIST
-------------------------------------------------------- */
+/* ADMIN CAR LIST */
 
 async function loadAdminCars() {
   const {data,error} = await db
@@ -1106,9 +1106,7 @@ async function loadAdminCars() {
   $("adminPanel").insertBefore(wrap,$("inquiriesTitle"));
 }
 
-/* -------------------------------------------------------
-   EDIT A CAR
-------------------------------------------------------- */
+/* EDIT A CAR */
 
 function fillCarForm(car) {
   editingId = car.id;
@@ -1133,9 +1131,7 @@ function fillCarForm(car) {
   showAdminMessage("Editing: " + (car.name || "Car"));
 }
 
-/* -------------------------------------------------------
-   PHOTO PREVIEW
-------------------------------------------------------- */
+/* PHOTO PREVIEW */
 
 function renderPhotoPreview() {
   const host = $("photoPreview");
@@ -1168,9 +1164,7 @@ $("carImage").addEventListener("change",() => {
   });
 });
 
-/* -------------------------------------------------------
-   DELETE A CAR
-------------------------------------------------------- */
+/* DELETE A CAR */
 
 async function deleteCar(id) {
   if (!confirm("Delete this car listing?")) return;
@@ -1193,11 +1187,11 @@ async function deleteCar(id) {
   }
 }
 
-/* -------------------------------------------------------
-   SAVE OR UPDATE CAR
-------------------------------------------------------- */
+/* SAVE OR UPDATE CAR */
 
 $("saveCarButton").onclick = async () => {
+  if (!connectionReady()) return;
+
   const button = $("saveCarButton");
 
   const name = $("carName").value.trim();
@@ -1309,9 +1303,7 @@ $("saveCarButton").onclick = async () => {
   }
 };
 
-/* -------------------------------------------------------
-   CUSTOMER INQUIRIES — ADMIN ONLY
-------------------------------------------------------- */
+/* CUSTOMER INQUIRIES — ADMIN ONLY */
 
 async function loadInquiries() {
   const host = $("inquiries");
@@ -1359,9 +1351,7 @@ async function loadInquiries() {
   });
 }
 
-/* -------------------------------------------------------
-   RESTORE EXISTING LOGIN SESSION
-------------------------------------------------------- */
+/* RESTORE EXISTING LOGIN SESSION */
 
 async function restoreSession() {
   if (!db) {
@@ -1393,9 +1383,7 @@ async function restoreSession() {
   }
 }
 
-/* -------------------------------------------------------
-   START WEBSITE
-------------------------------------------------------- */
+/* START WEBSITE */
 
 setLanguage("en");
 loadCars();
